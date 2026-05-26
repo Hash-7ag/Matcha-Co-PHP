@@ -1,0 +1,516 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+   *,
+   *::before,
+   *::after {
+      box-sizing: border-box;
+   }
+
+   html {
+      scroll-behavior: smooth;
+   }
+
+   body {
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+   }
+
+   /* Prevent layout shift from images */
+   img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+   }
+
+   /* Remove all default anchor underlines */
+   a {
+      text-decoration: none;
+   }
+
+   /* Custom selection colour */
+   ::selection {
+      background: rgba(127, 170, 131, 0.28);
+      color: #14231a;
+   }
+
+   /* Screen-reader only utility */
+   .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+   }
+}
+
+
+/* ─────────────────────────────────────────────────────
+   NAV — transparent → solid on scroll
+───────────────────────────────────────────────────── */
+
+#main-nav {
+   transition: background 0.45s ease, box-shadow 0.45s ease;
+}
+
+#main-nav .nav-icon {
+   color: rgba(255, 255, 255, 0.75);
+   transition: color 0.4s ease;
+}
+
+#main-nav .nav-brand {
+   color: rgba(255, 255, 255, 0.9);
+   transition: color 0.4s ease;
+}
+
+#main-nav .nav-link {
+   color: rgba(255, 255, 255, 0.48);
+   transition: color 0.3s ease;
+}
+
+#main-nav .nav-link:hover {
+   color: rgba(255, 255, 255, 0.9);
+}
+
+#main-nav .nav-hamburger {
+   color: rgba(255, 255, 255, 0.7);
+   transition: color 0.3s ease;
+}
+
+#main-nav .nav-hamburger:hover {
+   color: white;
+}
+
+#main-nav .nav-cta {
+   color: rgba(255, 255, 255, 0.48);
+   border-color: rgba(255, 255, 255, 0.24);
+   transition: color 0.3s, border-color 0.3s, background 0.3s;
+}
+
+#main-nav .nav-cta:hover {
+   color: white;
+   border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Scrolled state */
+#main-nav.nav-scrolled {
+   background: rgba(249, 246, 240, 0.97);
+   backdrop-filter: blur(18px);
+   -webkit-backdrop-filter: blur(18px);
+   box-shadow: 0 1px 0 rgba(26, 38, 18, 0.07);
+}
+
+#main-nav.nav-scrolled .nav-icon {
+   color: rgba(26, 38, 18, 0.65);
+}
+
+#main-nav.nav-scrolled .nav-brand {
+   color: #1a2612;
+}
+
+#main-nav.nav-scrolled .nav-link {
+   color: rgba(26, 38, 18, 0.44);
+}
+
+#main-nav.nav-scrolled .nav-link:hover {
+   color: #1a2612;
+}
+
+#main-nav.nav-scrolled .nav-hamburger {
+   color: rgba(26, 38, 18, 0.65);
+}
+
+#main-nav.nav-scrolled .nav-hamburger:hover {
+   color: #1a2612;
+}
+
+#main-nav.nav-scrolled .nav-cta {
+   color: rgba(26, 38, 18, 0.5);
+   border-color: rgba(26, 38, 18, 0.25);
+}
+
+#main-nav.nav-scrolled .nav-cta:hover {
+   color: #1a2612;
+   border-color: rgba(26, 38, 18, 0.6);
+}
+
+
+/* ─────────────────────────────────────────────────────
+   MOBILE MENU OVERLAY
+───────────────────────────────────────────────────── */
+
+#mobile-menu {
+   position: fixed;
+   inset: 0;
+   z-index: 200;
+   background: #14231a;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   /* Start off-screen to the right */
+   transform: translateX(100%);
+   transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#mobile-menu.is-open {
+   transform: translateX(0);
+}
+
+#mobile-close {
+   color: rgba(255, 255, 255, 0.55);
+   transition: color 0.25s;
+}
+
+#mobile-close:hover {
+   color: white;
+}
+
+.mobile-nav-link {
+   display: block;
+   font-family: 'Cormorant Garamond', serif;
+   font-size: clamp(2rem, 8vw, 2.8rem);
+   font-weight: 300;
+   color: rgba(255, 255, 255, 0.6);
+   letter-spacing: 0.08em;
+   transition: color 0.25s;
+}
+
+.mobile-nav-link:hover {
+   color: white;
+}
+
+
+/* ─────────────────────────────────────────────────────
+   HERO ENTRANCE ANIMATIONS
+───────────────────────────────────────────────────── */
+
+@keyframes fadeUpHero {
+   from {
+      opacity: 0;
+      transform: translateY(32px);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+
+/* ─────────────────────────────────────────────────────
+   SCROLL-TRIGGERED FADE-UP
+───────────────────────────────────────────────────── */
+
+.fade-up {
+   opacity: 0;
+   transform: translateY(46px);
+   transition:
+      opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-up.is-visible {
+   opacity: 1;
+   transform: translateY(0);
+}
+
+
+/* ─────────────────────────────────────────────────────
+   MARQUEE
+───────────────────────────────────────────────────── */
+
+@keyframes marquee {
+   from {
+      transform: translateX(0);
+   }
+
+   to {
+      transform: translateX(-50%);
+   }
+}
+
+.marquee-track {
+   display: flex;
+   width: max-content;
+   white-space: nowrap;
+   animation: marquee 38s linear infinite;
+}
+
+.marquee-track:hover {
+   animation-play-state: paused;
+}
+
+
+/* ─────────────────────────────────────────────────────
+   HERO SCROLL LINE
+───────────────────────────────────────────────────── */
+
+@keyframes scrollDown {
+   0% {
+      transform: translateY(-100%);
+      opacity: 0;
+   }
+
+   20% {
+      opacity: 1;
+   }
+
+   80% {
+      opacity: 1;
+   }
+
+   100% {
+      transform: translateY(300%);
+      opacity: 0;
+   }
+}
+
+.scroll-line {
+   animation: scrollDown 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+
+/* ─────────────────────────────────────────────────────
+   TEA CARDS
+───────────────────────────────────────────────────── */
+
+.tea-card {
+   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tea-card:hover {
+   transform: translateY(-5px);
+}
+
+.tea-card-img {
+   transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tea-card:hover .tea-card-img {
+   transform: scale(1.06);
+}
+
+.card-overlay {
+   background: rgba(20, 35, 26, 0);
+   transition: background 0.45s ease;
+}
+
+.tea-card:hover .card-overlay {
+   background: rgba(20, 35, 26, 0.14);
+}
+
+
+/* ─────────────────────────────────────────────────────
+   FOOTER LINKS
+───────────────────────────────────────────────────── */
+
+.footer-link {
+   color: rgba(255, 255, 255, 0.34);
+   transition: color 0.25s;
+}
+
+.footer-link:hover {
+   color: rgba(255, 255, 255, 0.7);
+}
+
+
+/* ─────────────────────────────────────────────────────
+   NAV — ACTIVE PAGE LINK
+───────────────────────────────────────────────────── */
+
+.nav-link--active {
+   color: rgba(255, 255, 255, 0.92) !important;
+}
+
+#main-nav.nav-scrolled .nav-link--active {
+   color: #1a2612 !important;
+}
+
+
+/* ─────────────────────────────────────────────────────
+   PRODUCT FILTER (Our Teas page)
+───────────────────────────────────────────────────── */
+
+.filter-btn {
+   padding: 0.45rem 1.1rem;
+   font-size: 10px;
+   letter-spacing: 0.38em;
+   text-transform: uppercase;
+   font-family: 'DM Sans', sans-serif;
+   border: 1px solid rgba(26, 38, 18, 0.2);
+   color: rgba(26, 38, 18, 0.45);
+   background: transparent;
+   cursor: pointer;
+   transition: background 0.25s, color 0.25s, border-color 0.25s;
+   white-space: nowrap;
+}
+
+.filter-btn:hover {
+   border-color: rgba(26, 38, 18, 0.5);
+   color: #1a2612;
+}
+
+.filter-btn.filter-active {
+   background: #14231a;
+   border-color: #14231a;
+   color: white;
+}
+
+/* Filtered-out product cards */
+.product-card.is-filtered {
+   opacity: 0;
+   transform: scale(0.95);
+   pointer-events: none;
+   transition:
+      opacity 0.35s ease,
+      transform 0.35s ease;
+}
+
+.product-card:not(.is-filtered) {
+   transition:
+      opacity 0.35s ease,
+      transform 0.35s ease,
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+   /* hover lift */
+}
+
+/* Tasting notes overlay */
+.tasting-overlay {
+   transform: translateY(4px);
+   transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.tea-card:hover .tasting-overlay {
+   transform: translateY(0);
+}
+
+
+/* ─────────────────────────────────────────────────────
+   BREADCRUMB links
+───────────────────────────────────────────────────── */
+
+.breadcrumb-link {
+   color: rgba(255, 255, 255, 0.35);
+   transition: color 0.25s;
+}
+
+.breadcrumb-link:hover {
+   color: rgba(255, 255, 255, 0.7);
+}
+
+
+/* ─────────────────────────────────────────────────────
+   RESPONSIVE — MOBILE OVERRIDES
+───────────────────────────────────────────────────── */
+
+/* Prevent body scroll when mobile menu is open */
+body.menu-open {
+   overflow: hidden;
+}
+
+/* Make tap targets comfortable on mobile */
+@media (max-width: 767px) {
+   .tea-card:hover {
+      transform: none;
+   }
+
+   .tea-card:active {
+      transform: translateY(-3px);
+   }
+
+   /* Hero: ensure decorative kanji doesn't cause overflow */
+   .hero-kanji {
+      overflow: hidden;
+   }
+}
+
+/* Smooth font rendering at large sizes */
+@media (min-width: 1280px) {
+   body {
+      font-size: 16px;
+   }
+}
+
+/* ─────────────────────────────────────────────────────
+   MODERN SLIDER
+───────────────────────────────────────────────────── */
+
+.slider-arrow-btn {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   background: none;
+   border: none;
+   padding: 0;
+   color: rgba(26, 38, 18, 0.38);
+   cursor: pointer;
+   transition: color 0.3s, gap 0.35s;
+}
+
+.slider-arrow-btn:hover:not(:disabled) {
+   color: #1a2612;
+   gap: 18px;
+}
+
+.slider-arrow-btn:disabled {
+   color: rgba(26, 38, 18, 0.14);
+   cursor: default;
+}
+
+.slider-arrow-line {
+   display: block;
+   height: 1px;
+   width: 34px;
+   background: currentColor;
+   transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slider-arrow-btn:hover:not(:disabled) .slider-arrow-line {
+   width: 54px;
+}
+
+.slider-dot {
+   height: 1px;
+   width: 14px;
+   background: rgba(26, 38, 18, 0.18);
+   transition: width 0.42s cubic-bezier(0.16, 1, 0.3, 1), background 0.42s;
+   cursor: pointer;
+   border: none;
+   padding: 0;
+}
+
+.slider-dot.active {
+   width: 38px;
+   background: #1a2612;
+}
+
+.slider-counter {
+   font-family: 'Cormorant Garamond', serif;
+   font-size: 0.95rem;
+   letter-spacing: 0.18em;
+   color: rgba(26, 38, 18, 0.35);
+}
+
+.slider-track {
+   cursor: grab;
+   user-select: none;
+   touch-action: pan-y;
+}
+
+.slider-track.is-dragging {
+   cursor: grabbing;
+}
+
+.product-card {
+   transition: opacity 0.3s ease;
+}
